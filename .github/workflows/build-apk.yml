@@ -63,10 +63,7 @@ jobs:
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --no-daemon
-
-      - name: Build Signed Release APK (optional)
+      - name: Build Compressed Release APK
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
@@ -76,22 +73,22 @@ jobs:
             echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
             ./gradlew assembleRelease --no-daemon
           else
-            echo "KEYSTORE_BASE64 not set; skipping signed release APK build."
+            cp debug.keystore my-upload-key.jks
+            keytool -changealias -alias androiddebugkey -destalias upload \
+              -keystore my-upload-key.jks -storepass android -keypass android
+            STORE_PASSWORD=android KEY_PASSWORD=android ./gradlew assembleRelease --no-daemon
           fi
 
-      - name: Collect APK files for direct download
+      - name: Collect APK file for direct download
         env:
           TAG: ${{ steps.meta.outputs.tag }}
         run: |
           mkdir -p release-apks
-          if [ -f app/build/outputs/apk/debug/app-debug.apk ]; then
-            cp app/build/outputs/apk/debug/app-debug.apk "release-apks/Cuaca-${TAG}-debug.apk"
-          fi
           if [ -f app/build/outputs/apk/release/app-release.apk ]; then
-            cp app/build/outputs/apk/release/app-release.apk "release-apks/Cuaca-${TAG}-release.apk"
+            cp app/build/outputs/apk/release/app-release.apk "release-apks/Cuaca-${TAG}.apk"
           fi
           if [ -z "$(ls -A release-apks/*.apk 2>/dev/null)" ]; then
-            echo "No APK files found in app/build/outputs/apk" >&2
+            echo "No APK files found in app/build/outputs/apk/release" >&2
             exit 1
           fi
           ls -lh release-apks

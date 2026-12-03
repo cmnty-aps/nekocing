@@ -20,9 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.outlined.Refresh
+import com.example.ui.components.AppIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -276,7 +275,7 @@ fun NativeVideoPlayer(
       ) {
         Box(contentAlignment = Alignment.Center) {
           Icon(
-            imageVector = Icons.Filled.Fullscreen,
+            imageVector = AppIcons.Fullscreen,
             contentDescription = "Layar Penuh",
             tint = Color.White,
             modifier = Modifier.size(20.dp),
@@ -414,7 +413,7 @@ private fun FullscreenPlayerDialog(
       ) {
         Box(contentAlignment = Alignment.Center) {
           Icon(
-            imageVector = Icons.Filled.FullscreenExit,
+            imageVector = AppIcons.FullscreenExit,
             contentDescription = "Keluar Layar Penuh",
             tint = Color.White,
           )

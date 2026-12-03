@@ -31,9 +31,8 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.Casino
-import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Refresh
+import com.example.ui.components.AppIcons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -131,7 +130,7 @@ fun DetailScreen(
                 onClick = viewModel::loadRandomAgain,
                 modifier = Modifier.minimumInteractiveComponentSize().testTag("random_reroll_button"),
               ) {
-                Icon(Icons.Outlined.Casino, contentDescription = "Acak Lagi")
+                Icon(AppIcons.Casino, contentDescription = "Acak Lagi")
               }
             }
           },
@@ -1073,7 +1072,7 @@ private fun DownloadsCard(
                   horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                   Icon(
-                    imageVector = Icons.Outlined.Download,
+                    imageVector = AppIcons.Download,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier.size(15.dp),

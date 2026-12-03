@@ -25,9 +25,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.outlined.BrokenImage
-import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -94,7 +91,7 @@ private fun NeutralImageFallback(modifier: Modifier = Modifier) {
     contentAlignment = Alignment.Center,
   ) {
     Icon(
-      imageVector = Icons.Outlined.BrokenImage,
+      imageVector = AppIcons.BrokenImage,
       contentDescription = null,
       tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f),
       modifier = Modifier.size(24.dp),
@@ -523,7 +520,7 @@ fun ErrorStateView(
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
       Icon(
-        imageVector = Icons.Outlined.CloudOff,
+        imageVector = AppIcons.CloudOff,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.size(36.dp),
@@ -571,7 +568,7 @@ fun EmptyStateView(
       verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
       Icon(
-        imageVector = Icons.Outlined.Inbox,
+        imageVector = AppIcons.Inbox,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.size(32.dp),

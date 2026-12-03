@@ -17,16 +17,10 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.ViewList
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Casino
-import androidx.compose.material.icons.outlined.Explore
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.ViewList
+import com.example.ui.components.AppIcons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -88,9 +82,9 @@ private data class TopTab(
 private val TOP_TABS =
   listOf(
     TopTab("home", "Beranda", Icons.Filled.Home, Icons.Outlined.Home),
-    TopTab("explore", "Jelajah", Icons.Filled.Explore, Icons.Outlined.Explore),
-    TopTab("directory", "Direktori", Icons.Filled.ViewList, Icons.Outlined.ViewList),
-    TopTab("schedule", "Jadwal", Icons.Filled.CalendarMonth, Icons.Outlined.CalendarMonth),
+    TopTab("explore", "Jelajah", AppIcons.ExploreFilled, AppIcons.ExploreOutlined),
+    TopTab("directory", "Direktori", AppIcons.ViewListFilled, AppIcons.ViewListOutlined),
+    TopTab("schedule", "Jadwal", AppIcons.CalendarMonthFilled, AppIcons.CalendarMonthOutlined),
   )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -171,7 +165,7 @@ fun NekoStreamApp() {
                     modifier = Modifier.minimumInteractiveComponentSize().testTag("top_random_button"),
                   ) {
                     Icon(
-                      imageVector = Icons.Outlined.Casino,
+                      imageVector = AppIcons.Casino,
                       contentDescription = "Judul Acak",
                       tint = MaterialTheme.colorScheme.onBackground,
                     )
