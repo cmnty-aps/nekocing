@@ -1,0 +1,6 @@
+{
+  "name": "Cuaca",
+  "description": "Aplikasi streaming dan katalog anime NekoPoi dengan pemutar video bebas iklan, pencarian, direktori A-Z, kategori, genre, dan jadwal rilis.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
