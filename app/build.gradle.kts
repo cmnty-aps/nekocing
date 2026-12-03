@@ -20,7 +20,6 @@ android {
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-    resourceConfigurations += listOf("en", "in", "id")
   }
 
   // Do not remove or modify these signingConfigs. They are necessary for building, installing,
@@ -52,10 +51,6 @@ android {
       signingConfig = signingConfigs.getByName("release")
     }
     debug {
-      isCrunchPngs = true
-      isMinifyEnabled = true
-      isShrinkResources = true
-      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
@@ -73,6 +68,9 @@ android {
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true
+  }
+  androidResources {
+    localeFilters += listOf("en", "in", "id")
   }
   packaging {
     resources {
