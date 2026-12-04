@@ -104,7 +104,7 @@ jobs:
           else
             gh release create "$TAG" release-apks/*.apk \
               --target "${{ github.sha }}" \
-              --title "Cuaca $TAG" \
-              --notes "Build otomatis aplikasi Cuaca dari commit ${GITHUB_SHA::7}. Unduh file .apk langsung di bawah ini." \
+              --title "pink😹 $TAG" \
+              --notes "Build otomatis aplikasi nekopi dari commit ${GITHUB_SHA::7}. Unduh file .apk langsung di bawah ini." \
               --latest
           fi
